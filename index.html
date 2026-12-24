@@ -217,6 +217,18 @@ header{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
 /* örnekler */
 .ornekler{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px 16px 30px;margin:0 -16px;scrollbar-width:none}
 .ornekler::-webkit-scrollbar{display:none}
+.gercek{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:56px;margin-top:44px;padding:44px 52px;border-radius:28px;background:linear-gradient(135deg,var(--kart2),var(--kart));border:1px solid var(--cizgi);transition:border-color .3s}
+.gercek:hover{border-color:var(--mavi)}
+.gercek:focus-visible{outline:3px solid var(--mavi2);outline-offset:4px}
+.gercek .telefon{width:250px;aspect-ratio:9/19;border-radius:40px;padding:9px}
+.gercek .telefon::before{display:none}
+.gercek .ekran{border-radius:31px;background:#000}
+.gercek h3{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:16px 0 12px}
+.gercek p{color:var(--soluk);font-size:17px;max-width:44ch}
+.gercek .adres{display:block;margin-top:18px;font-weight:700}
+.gercek .ac{display:inline-block;margin-top:8px;color:var(--mavi2);font-weight:800}
+.gercek .yayinda{display:inline-block;font-size:13px;font-weight:800;color:var(--yesil);background:rgba(43,208,123,.1);padding:5px 12px;border-radius:999px}
+.ornek-baslik{margin-top:72px}
 .ornek{scroll-snap-align:center;flex:none;width:250px;text-align:center}
 .ornek .telefon{width:250px;border-radius:40px;padding:9px;transition:transform .4s var(--yay),box-shadow .4s}
 .ornek .telefon::before{width:70px;height:18px;top:15px}
@@ -321,6 +333,8 @@ body{background:transparent}
   .video-alan,.uret,.ks{grid-template-columns:1fr;gap:36px}
   .video-tel{margin-inline:auto;width:min(320px,86vw)}
   .uret .telefon{margin-inline:auto}
+  .gercek{grid-template-columns:1fr;gap:28px;padding:32px 24px;text-align:center}
+  .gercek .telefon,.gercek p{margin-inline:auto}
   .sahneler,.paketler{grid-template-columns:1fr}
   .adimlar{grid-template-columns:1fr 1fr}
   .anlatim{grid-template-columns:1fr;gap:0}
@@ -482,9 +496,20 @@ body{background:transparent}
 
 <section id="ornekler" data-ton="4">
   <div class="kap">
-    <div class="ust-baslik gor">Örnek siteler</div>
+    <div class="ust-baslik gor">Gerçek iş ve örnekler</div>
     <h2 class="gor g2">Dokunun, kendi telefonunuzda gezin.</h2>
-    <p class="alt gor g3">Her esnafa kendi aracı: berberde randevu, petshopta mama hesabı, pastanede kilo hesabı.</p>
+    <a class="gercek gor g3" href="https://ozlemkuafor.com" target="_blank" rel="noopener">
+      <div class="telefon"><div class="ekran"><img loading="lazy" src="img/is-ozlem.webp" alt="Özlem Kuaför'ün yayındaki sitesi" width="780" height="1688"></div></div>
+      <div class="gercek-yazi">
+        <span class="yayinda">Yayında · gerçek müşteri</span>
+        <h3>Özlem Kuaför</h3>
+        <p>Fatih, İstanbul. Müşteri hizmetini ve gününü seçiyor, randevu talebi hazır mesaj olarak salonun WhatsApp'ına düşüyor.</p>
+        <span class="adres">ozlemkuafor.com</span>
+        <span class="ac">Siteyi aç →</span>
+      </div>
+    </a>
+    <div class="ust-baslik ornek-baslik gor">Örnek tasarımlar</div>
+    <p class="alt gor">Bunlar hayali dükkânlar. Her esnafa kendi aracı: berberde randevu, petshopta mama hesabı, pastanede kilo hesabı.</p>
     <div class="ornekler">
       <a class="ornek gor" href="ornek/berber/" target="_blank" rel="noopener"><div class="telefon"><div class="ekran"><img loading="lazy" src="img/ornek-berber.webp" alt="Örnek berber sitesi" width="390" height="844"></div></div><h3>Berber</h3><p>Kesim seçici, tek tuşla randevu</p><span class="ac">Örneği aç →</span></a>
       <a class="ornek gor g2" href="ornek/petshop/" target="_blank" rel="noopener"><div class="telefon"><div class="ekran"><img loading="lazy" src="img/ornek-petshop.webp" alt="Örnek petshop sitesi" width="390" height="844"></div></div><h3>Petshop</h3><p>Mama hesaplayıcı, sepet WhatsApp'a</p><span class="ac">Örneği aç →</span></a>
