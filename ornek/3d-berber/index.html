@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Keskin Berber</title>
+<meta name="claude:search" content="Kaydırdıkça dönen, parçalarına ayrılıp yeniden birleşen 3D tıraş makinesiyle anlatılan örnek berber sitesi. Sonunda hizmet ve saat seçip hazır randevu mesajı çıkarılıyor. Ürün tanıtım sitelerindeki kaydırmalı 3D anlatım tarzında bir tasarım denemesi.">
+<style>
+@font-face{font-family:Unb;src:url(Unb.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Man;src:url(Man.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--kemik:#e7e2d9;--kan:#7c1418;--murekkep:#121113;color-scheme:light}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--kemik);color:var(--murekkep);font:500 17px/1.55 Man,system-ui,sans-serif;overflow-x:clip}
+#yol{height:760vh;position:relative}
+#sahne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--kemik);color:var(--murekkep)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tel{z-index:1}#mak{z-index:3}
+.dev{position:absolute;z-index:2;font:800 clamp(64px,17.5vw,300px)/.86 Unb,sans-serif;letter-spacing:-.045em;white-space:nowrap;will-change:transform,opacity}
+.not{position:absolute;z-index:4;max-width:21em;opacity:0;will-change:transform,opacity}
+.not h2{font:700 clamp(25px,3vw,44px)/1.08 Unb,sans-serif;letter-spacing:-.03em;margin-bottom:12px;text-wrap:balance}
+.not p{font-size:clamp(16px,1.25vw,19px)}
+header{position:absolute;z-index:6;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,40px)}
+header b{font:800 19px Unb,sans-serif;letter-spacing:-.03em}
+.dug{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;background:currentColor;color:inherit;font-weight:700;text-decoration:none;border:0}
+.dug span{color:var(--ters,var(--kemik))}
+.et{position:absolute;z-index:5;opacity:0;display:flex;align-items:center;white-space:nowrap;color:#fff;will-change:opacity}
+.et i{background:currentColor;opacity:.75;flex:none}
+.et div{font-size:15px;line-height:1.25;padding:6px 0}.et strong{display:block;font:600 clamp(15px,1.4vw,20px)/1.2 Unb,sans-serif;letter-spacing:-.02em}
+#ipucu{position:absolute;z-index:5;left:50%;bottom:26px;translate:-50% 0;font-weight:700;font-size:15px}
+#yuk{position:absolute;z-index:7;left:0;bottom:0;height:5px;width:0;background:var(--kan);transition:width .2s,opacity .5s}
+#randevu{background:var(--murekkep);color:#fff;padding:clamp(72px,10vw,140px) clamp(16px,5vw,80px)}
+.ic{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,96px);align-items:start}
+#randevu h2{font:800 clamp(38px,5vw,72px)/1 Unb,sans-serif;letter-spacing:-.04em;margin-bottom:30px;text-wrap:balance}
+.ic h3{font-size:16px;font-weight:700;margin:22px 0 10px;color:#c9c4bb}
+.sec{display:flex;flex-wrap:wrap;gap:10px}
+.sec button{min-height:50px;padding:0 20px;border-radius:14px;border:1.5px solid #47444a;background:none;color:#fff;font:600 16px Man,sans-serif;cursor:pointer}
+.sec button[aria-pressed=true]{background:var(--kemik);border-color:var(--kemik);color:var(--murekkep)}
+:focus-visible{outline:3px solid #e0a13c;outline-offset:3px}
+.mesaj{background:var(--kan);border-radius:26px;padding:28px}.mesaj p{font-size:21px;line-height:1.45;font-weight:600;margin:12px 0 26px;min-height:4.4em}
+.mesaj .dug{color:#fff;width:100%;--ters:var(--kan)}
+footer{background:var(--murekkep);color:#a7a29a;padding:0 clamp(16px,5vw,80px) 40px;font-size:15px}
+footer div{max-width:1180px;margin:auto;border-top:1px solid #333;padding-top:20px}
+@media(max-width:760px){.ic{grid-template-columns:minmax(0,1fr)}.not{left:20px!important;right:20px!important;max-width:none}  .dev{font-size:18.4vw}}
+</style></head><body>
+<div id="yol"><div id="sahne">
+  <header><b>KESKİN</b><a class="dug" href="#randevu"><span>Randevu al</span></a></header>
+  <canvas id="tel" aria-hidden="true"></canvas>
+  <div class="dev" id="d1">KESKİN</div><div class="dev" id="d2">BERBER</div>
+  <canvas id="mak" role="img" aria-label="Kaydırdıkça dönen ve parçalarına ayrılan tıraş makinesi"></canvas>
+  <div class="not" data-a=".13" data-b=".25" style="left:6vw;bottom:15vh"><h2>Her açıdan temiz.</h2><p>Aynaya önden bakarsın, herkes seni yandan görür. Biz ikisine de bakıyoruz.</p></div>
+  <div class="not" data-a=".28" data-b=".40" style="right:6vw;top:17vh"><h2>İşin sırrı içinde.</h2><p>Kaydırmaya devam et, makineyi önünde söküyoruz.</p></div>
+  <div class="not koyu" data-a=".785" data-b=".875" style="left:6vw;top:17vh"><h2>Acele eden berber iz bırakır.</h2><p>Koltuğa oturduğunda sıra sende. Arkadaki bekler.</p></div>
+  <div class="not" data-a=".92" data-b="1.2" style="left:6vw;bottom:15vh"><h2>Koltuk hazır.</h2><p style="margin-bottom:18px">Hizmetini ve saatini seç, mesajın kendiliğinden yazılsın.</p><a class="dug" href="#randevu"><span>Saatini seç</span></a></div>
+  <div id="etler"></div><div id="ipucu">Kaydır ↓</div><div id="yuk"></div>
+</div></div>
+<section id="randevu"><div class="ic"><div><h2>Saatini seç, gerisi bizde.</h2>
+  <h3>Ne yapalım?</h3><div class="sec" id="hz"></div><h3>Ne zaman?</h3><div class="sec" id="gn"></div><h3>Saat kaçta?</h3><div class="sec" id="st"></div></div>
+  <div class="mesaj"><strong>Berbere gidecek mesaj</strong><p id="msj" aria-live="polite"></p><a class="dug" id="yolla" href="https://wa.me/" target="_blank" rel="noopener"><span>WhatsApp'ta aç</span></a></div></div></section>
+<footer><div>Örnek tasarım. Keskin Berber hayali bir dükkândır.</div></footer>
+<script>{
+const N=90,$=i=>document.getElementById(i),sah=$('sahne'),yol=$('yol'),cv=$('mak'),cx=cv.getContext('2d'),tv=$('tel'),tx=tv.getContext('2d');
+const sakin=matchMedia('(prefers-reduced-motion:reduce)').matches,kr=Array(N);let gelen=0,W,H,D,dik;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),io=x=>(x=cl(x),x*x*(3-2*x)),mx=(a,b,u)=>a+(b-a)*u,ara=(p,a,b)=>io((p-a)/(b-a));
+// kareler: önce seyrek, sonra araları doldur → ilk saniyede hareket başlar
+const sira=[...new Set([0,...[8,4,2,1].flatMap(s=>Array.from({length:Math.ceil(N/s)},(_,i)=>i*s))])];
+let ix=0;const al=()=>{if(ix>=sira.length)return;const i=sira[ix++],im=new Image();im.onload=im.onerror=()=>{if(im.naturalWidth)kr[i]=im;gelen++;$('yuk').style.width=gelen/N*100+'%';if(gelen==N)$('yuk').style.opacity=0;kirli=true;al()};im.src='f/'+String(i).padStart(3,'0')+'.webp'};
+let kirli=true;for(let i=0;i<8;i++)al();
+const yakin=i=>{for(let d=0;d<N;d++){if(kr[i-d])return kr[i-d];if(kr[i+d])return kr[i+d]}};
+// parçalar: karedeki yatay yer (0-1), isim, hizmet
+const P=[[.17,'Gövde','Saç kesimi'],[.40,'Pil','Çocuk tıraşı'],[.565,'Motor','Sakal tıraşı'],[.70,'Boyun','Yıkama ve fön'],[.80,'Taban bıçak','Fade geçiş'],[.885,'Üst bıçak','Ense ve çizgi']];
+const E=P.map(p=>{const e=document.createElement('div');e.className='et';e.innerHTML=`<i></i><div><strong>${p[2]}</strong>${p[1]}</div>`;$('etler').append(e);return e});
+// saç telleri
+const T=Array.from({length:130},(_,i)=>{const r=n=>{const x=Math.sin(i*127.1+n*311.7)*43758.5;return x-Math.floor(x)};return{x:r(1),y:r(2),l:30+r(3)*120,a:r(4)*6.28,h:.2+r(5)*.8,k:(r(6)-.5)*70,w:.6+r(7)*1.5}});
+function olc(){D=Math.min(devicePixelRatio||1,2);W=sah.clientWidth;H=sah.clientHeight;dik=H>W;for(const c of[cv,tv]){c.width=W*D;c.height=H*D}kirli=true}
+addEventListener('resize',olc);olc();
+let hedef=0,p=0,fx=0,fy=0,mxx=0,myy=0;
+const oku=()=>{hedef=cl((scrollY-yol.offsetTop)/(yol.offsetHeight-innerHeight))};addEventListener('scroll',oku,{passive:true});oku();p=hedef;
+if(!sakin&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mxx=e.clientX/W-.5;myy=e.clientY/H-.5});
+const renk=(a,b,u)=>`rgb(${a.map((v,i)=>Math.round(mx(v,b[i],u)))})`;
+function ciz(t){
+  const kay=sakin?1:.13;p+=(hedef-p)*kay;if(Math.abs(hedef-p)<.0002)p=hedef;fx+=(mxx-fx)*.07;fy+=(myy-fy)*.07;
+  const canli=scrollY<yol.offsetTop+yol.offsetHeight;
+  if(canli){
+    const u=p<.72?cl((p-.03)/.90):p<.80?mx(.7667,.90,io((p-.72)/.08)):p<.88?.90:mx(.90,1,ara(p,.88,.95)),pt=ara(u,.42,.62)-ara(u,.76,.92),koy=ara(p,.42,.50)-ara(p,.86,.93);
+    sah.style.background=renk([231,226,217],[124,20,24],koy);sah.style.color=renk([18,17,19],[255,255,255],koy);sah.style.setProperty('--ters',koy>.5?'#7c1418':'#e7e2d9');
+    const im=yakin(Math.round(u*(N-1)));
+    const S0=dik?mx(Math.min(W*1.75,H*.86),Math.min(W*1.32,H*.62),ara(p,.72,.80)):mx(Math.min(H*1.12,W*.8),H*.98,ara(p,.72,.80)),S1=dik?H*.90:W*.96,S=mx(S0,S1,pt);
+    const acı=dik?-Math.PI/2*pt:0;
+    // makinenin yeri: yazının karşı tarafı
+    let ox=0;if(!dik)ox=W*(.17*(ara(p,.10,.16)-ara(p,.24,.30))-.15*(ara(p,.26,.31)-ara(p,.38,.44))+.18*ara(p,.73,.79)+.02*ara(p,.89,.95));
+    else ox=-W*.17*pt;
+    const oy=dik?-H*.07*(1-pt)+H*.10*(ara(p,.26,.31)-ara(p,.38,.44)+1.5*(ara(p,.73,.79)-ara(p,.87,.94)))-H*.12*ara(p,.88,.95):0;
+    const X=W/2+ox+fx*26,Y=H/2+oy+fy*18;
+    cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
+    if(im){cx.save();cx.translate(X,Y);cx.rotate(acı+fx*.05);cx.imageSmoothingQuality='high';cx.drawImage(im,-S/2,-S/2,S,S);cx.restore()}
+    // saç telleri (koyu bölümde)
+    tx.setTransform(D,0,0,D,0,0);tx.clearRect(0,0,W,H);
+    if(koy>.01){tx.strokeStyle='#fff';tx.lineCap='round';const z=sakin?0:t/1000;for(const s of T){const a=s.a+z*.12*s.h+p*7*s.h,x=((s.x+z*.010*s.h+p*s.h*.9)%1.2-.1)*W,y=((s.y+z*.018*s.h+p*s.h*1.3)%1.2-.1)*H,c=Math.cos(a)*s.l,d=Math.sin(a)*s.l;tx.globalAlpha=koy*(.10+.28*s.h);tx.lineWidth=s.w;tx.beginPath();tx.moveTo(x,y);tx.quadraticCurveTo(x+c/2-d/s.l*s.k,y+d/2+c/s.l*s.k,x+c,y+d);tx.stroke()}tx.globalAlpha=1}
+    // dev yazılar
+    const g=1-ara(p,.05,.15),s2=ara(p,.86,.95);
+    $('d1').style.cssText=`left:${dik?16:W*.045}px;top:${dik?'15%':'17%'};opacity:${g};transform:translate3d(${-p*W*3}px,0,0)`;
+    $('d2').style.cssText=`right:${dik?16:W*.045}px;bottom:${dik?'17%':'15%'};opacity:${g};transform:translate3d(${p*W*3}px,0,0)`;
+    document.querySelectorAll('.not').forEach(n=>{const a=+n.dataset.a,b=+n.dataset.b,o=ara(p,a,a+.03)*(1-ara(p,b-.02,b+.01));n.style.opacity=o;n.style.transform=`translate3d(0,${(1-ara(p,a,a+.03))*50-ara(p,b-.02,b+.01)*50}px,0)`;n.style.pointerEvents=o>.5?'auto':'none'});
+    P.forEach((q,i)=>{const o=ara(p,.585+i*.008,.61+i*.008)*(1-ara(p,.69,.715)),e=E[i],c=e.firstChild,l=(q[0]-.5)*S;e.style.opacity=o;
+      if(dik){e.style.flexDirection='row';c.style.cssText='width:26px;height:1.5px;margin-right:10px';e.style.left=X+S*.105+'px';e.style.top=Y-l+'px';e.style.transform='translateY(-50%)'}
+      else{const ust=i%2==0,uz=H*(i%4<2?.10:.19);e.style.flexDirection=ust?'column-reverse':'column';c.style.cssText=`width:1.5px;height:${uz}px`;e.firstElementChild.nextElementSibling.style.textAlign='center';e.style.left=X+l+'px';e.style.top=(ust?Y-S*.085:Y+S*.085)+'px';e.style.transform=`translate(-50%,${ust?'-100%':'0'})`}});
+    $('ipucu').style.opacity=1-ara(p,.01,.05);
+  }
+  requestAnimationFrame(ciz)}
+requestAnimationFrame(ciz);
+// randevu
+const s={hz:'Saç kesimi',gn:'Bugün',st:'18:30'},K={hz:['Saç kesimi','Sakal tıraşı','Saç + sakal','Çocuk tıraşı'],gn:['Bugün','Yarın','Cumartesi'],st:['11:00','14:00','16:30','18:30','20:00']};
+const yaz=()=>{const m=`Merhaba, ${s.gn.toLocaleLowerCase('tr')} saat ${s.st} için ${s.hz.toLocaleLowerCase('tr')} randevusu almak istiyorum. Uygun mu?`;$('msj').textContent=m;$('yolla').href='https://wa.me/?text='+encodeURIComponent(m)};
+for(const k in K){for(const v of K[k]){const b=document.createElement('button');b.type='button';b.textContent=v;b.setAttribute('aria-pressed',v==s[k]);b.onclick=()=>{s[k]=v;for(const x of $(k).children)x.setAttribute('aria-pressed',x==b);yaz()};$(k).append(b)}}yaz();
+}</script></body></html>

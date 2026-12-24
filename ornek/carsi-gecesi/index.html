@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Çarşı gecesi</title>
+<meta name="claude:search" content="Kaydırdıkça ilerleyen, tek planda çekilmiş gibi akan 3D bir çarşı sokağı. Gece kapalı dükkânların kepenkleri açılır, ışıklar ıslak taşa vurur, ziyaretçi kendi dükkânının adını tabelaya yazar ve sokağa sabah olur. Esnafa web sitesi anlatan etkileşimli tanıtım sayfası.">
+<link rel="stylesheet" href="stil.css"></head><body>
+<main id="yol"><div id="sahne">
+  <canvas id="c" role="img" aria-label="Gece bir çarşı sokağı. Kaydırdıkça kepenkler açılır, sonunda sabah olur."></canvas>
+  <div id="golge"></div>
+  <header><b>Dükkân Sitesi</b><time id="saat">23:47</time></header>
+  <section class="y orta" data-a="-1" data-b=".085"><h1>Dükkânınız kapandı.</h1><p>Müşteri telefonunu yeni eline aldı.</p></section>
+  <section class="y alt" data-a=".255" data-b=".375"><h2>Müşteri gece de yazar.</h2><p>Kepenk kapalıysa kimse duymaz.</p></section>
+  <section class="y alt" data-a=".425" data-b=".53"><h2>Sitesi olanın ışığı yanar.</h2></section>
+  <section class="y alt" data-a=".60" data-b=".695"><h2>Fiyat hazır. Cevap hazır.</h2><p>Siz uyurken bile.</p></section>
+  <section class="y ust" data-a=".775" data-b=".865" id="ads"><h2>Burası da sizin.</h2><label for="ad">Dükkânınızın adını yazın, tabela değişsin</label><input id="ad" maxlength="18" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Örnek: Yıldız Terzi"></section>
+  <div id="kepenk" aria-hidden="true"></div>
+  <section class="y ust gun" data-a=".975" data-b="2"><h2 id="gunaydin">Günaydın.</h2><p>Siz uyudunuz. Siteniz çalıştı.</p></section>
+  <div id="ipucu">Kaydırın, sokağa inin ↓</div>
+  <div id="yuk"><i></i></div>
+</div></main>
+<section id="son"><div class="ic">
+  <h2><span id="ad2">Dükkânınız</span> bu gece de açık kalsın.</h2>
+  <div class="uc"><p><strong>1 günde</strong>taslak telefonunuza gelir. Ücretsiz.</p><p><strong>1 haftada</strong>yayında. Fotoğraf, fiyat, WhatsApp dahil.</p><p><strong>Ödeme sonra.</strong>Beğenmezseniz ödemezsiniz.</p></div>
+  <a class="dug" id="wa" href="https://scantswift.github.io/dukkansitesi/" target="_blank" rel="noopener">Dükkân Sitesi'ne git</a>
+</div></section>
+<footer>Sokaktaki dükkânlar ve mesajlar temsilidir.</footer>
+<script src="three.min.js"></script><script src="sahne.js"></script><script src="film.js"></script>
+</body></html>
