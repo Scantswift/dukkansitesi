@@ -22,11 +22,11 @@
   hepsi("a[href*='maps.google']",function(e){e.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ad+" "+ilce)});
   var k=document.createElement("section");k.setAttribute("style","padding:0 16px;border:0");
   k.innerHTML='<div style="max-width:640px;margin:34px auto;padding:26px 22px;border-radius:20px;background:#fff;color:#14171c;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.18);text-align:left">'
-   +'<div style="font-size:22px;font-weight:800;line-height:1.25"></div><p style="margin:10px 0 16px;font-size:16px;line-height:1.5;color:#3d434c">Bu bir taslak. Beğenirseniz sizin fotoğraflarınız, fiyatlarınız ve saatlerinizle gerçeğini hazırlarım. Ödeme, site yayına girince. Denerken gönderdiğiniz mesajlar şimdilik bana düşer.</p>'
-   +'<a target="_blank" rel="noopener" style="display:block;text-align:center;background:#1c7d47;color:#fff;font-weight:700;font-size:16px;padding:15px;border-radius:12px;text-decoration:none">WhatsApp\'tan Berat\'a yaz</a>'
+   +'<div style="font-size:22px;font-weight:800;line-height:1.25"></div><p style="margin:10px 0 16px;font-size:16px;line-height:1.5;color:#3d434c">Bu bir taslak. Beğenirseniz kendi fotoğraflarınız, fiyatlarınız ve saatlerinizle sitenizi oluşturmak için bu siteyi yapan <b>Berat Bozacı</b> ile iletişime geçin. Ödeme, site yayına girince. Denerken gönderdiğiniz mesajlar da şimdilik bana düşer.</p>'
+   +'<a target="_blank" rel="noopener" style="display:block;text-align:center;background:#1c7d47;color:#fff;font-weight:700;font-size:16px;padding:15px;border-radius:12px;text-decoration:none">WhatsApp\'tan Berat\'a yazın</a>'
    +'<p style="margin:14px 0 0;font-size:14px;color:#5a616b">Yayındaki gerçek bir iş: <a href="https://ozlemkuafor.com" target="_blank" rel="noopener" style="color:#1f5fd0;font-weight:700">ozlemkuafor.com</a></p></div>';
   k.querySelector("div div").textContent=ad+" için gerçeğini yapalım mı?";
-  k.querySelector("a").href="https://wa.me/"+TEL+"?text="+encodeURIComponent("Merhaba, "+ad+" için hazırladığınız örnek siteye baktım.");
+  k.querySelector("a").href="https://wa.me/"+TEL+"?text="+encodeURIComponent("Merhaba, "+ad+" için hazırladığınız örnek siteye baktım, gerçeğini konuşalım.");
   var f=document.querySelector("body>footer")||document.querySelector("footer");f?f.parentNode.insertBefore(k,f):document.body.appendChild(k);
  }
  document.readyState==="loading"?document.addEventListener("DOMContentLoaded",kur):kur();
