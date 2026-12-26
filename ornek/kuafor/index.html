@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#eef0e8">
+<title>Örnek Kuaför · İstanbul</title>
+<meta property="og:title" content="Dükkânınız için örnek site">
+<meta property="og:description" content="Açıp bakın, adınız üstünde. Fiyat ve bilgiler temsilidir.">
+<script src="../kisi.js"></script>
+<style>
+  :root{--bg:#eef0e8;--kart:#fbfbf7;--cizgi:#d9ddcd;--yazi:#1f261f;--soluk:#5f6a5d;--ana:#33493a;--ana2:#e1e8dc;--vurgu:#b5654a;--vurgu2:#f6e3da;--yesil:#2f9e5b;--kirmizi:#c94a3d;--wa:#25d366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--yazi);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  input,select,textarea{font:inherit;color:inherit}
+  .kap{max-width:1040px;margin:0 auto;padding:0 16px}
+  .serit{background:var(--vurgu);color:#fff;text-align:center;font-size:12px;font-weight:700;padding:6px 12px}
+  header{position:sticky;top:0;z-index:30;background:rgba(238,240,232,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--cizgi)}
+  .ust{display:flex;align-items:center;gap:10px;height:58px}
+  .logo{flex:1;min-width:0;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .logo span{color:var(--vurgu)}
+  .durum{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--kart);border:1px solid var(--cizgi);white-space:nowrap}
+  .durum em{font-style:normal}
+  @media(max-width:420px){.logo span{display:none}}
+  .durum i{width:8px;height:8px;border-radius:50%;background:var(--yesil)}
+  .durum.kapali i{background:var(--kirmizi)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 18px;font-weight:700;text-decoration:none;transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-ana{background:var(--ana);color:#fff}
+  .btn-cizgi{border:1.5px solid var(--ana);color:var(--ana);background:transparent}
+  .btn-wa{background:var(--wa);color:#05290f}
+  .btn svg{width:18px;height:18px;flex:none}
+  .ust .btn{padding:9px 13px;font-size:14px}
+  .hero{padding:28px 0 18px}
+  .hero .kap{display:grid;gap:20px}
+  .rozet{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--kart);border:1px solid var(--cizgi)}
+  .rozet b{color:var(--vurgu);letter-spacing:1px}
+  h1{font-size:clamp(32px,8.6vw,58px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 12px;font-weight:850}
+  h1 em{font-style:normal;color:var(--vurgu)}
+  .hero p{color:var(--soluk);max-width:540px}
+  .butonlar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .butonlar .btn{flex:1 1 150px}
+  .bilgi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .bk{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;padding:14px}
+  .bk.koyu{background:var(--ana);color:#eef2ea;border-color:var(--ana);grid-column:1/-1}
+  .bk .buyuk{font-size:30px;font-weight:850;letter-spacing:-.02em;line-height:1.1}
+  .bk .ufak{font-size:13px;color:var(--soluk)}
+  .bk.koyu .ufak{color:#c8d3c4}
+  .hafta{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+  .hafta div{text-align:center;font-size:11px;padding:7px 0;border-radius:8px;background:rgba(255,255,255,.1);line-height:1.25}
+  .hafta div small{display:block;font-size:10px;opacity:.75}
+  .hafta div.bu{background:#eef2ea;color:var(--ana);font-weight:800}
+  section{padding:34px 0}
+  h2{font-size:clamp(25px,6.4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:850}
+  h2 em{font-style:normal;color:var(--vurgu)}
+  .h2alt{color:var(--soluk);margin:6px 0 18px;max-width:620px}
+  .sekmeler{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .sekmeler::-webkit-scrollbar{display:none}
+  .sekmeler button,.altlar button,.cips button{flex:none;padding:9px 14px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kart);font-size:14px;font-weight:650;white-space:nowrap}
+  .sekmeler button.aktif,.altlar button.aktif,.cips button.aktif{background:var(--ana);color:#fff;border-color:var(--ana)}
+  .arac{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 14px;align-items:center}
+  .ara{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:0 12px}
+  .ara svg{width:18px;height:18px;color:var(--soluk);flex:none}
+  .ara input{flex:1;min-width:0;border:0;background:none;padding:11px 0;outline:none}
+  .altlar{display:flex;gap:6px;flex-wrap:wrap}
+  .altlar button{padding:7px 11px;font-size:13px}
+  .liste{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .hz{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+  .hz.secili{border-color:var(--ana);box-shadow:0 0 0 1px var(--ana) inset}
+  .hz .ust2{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .hz h3{font-size:16px;line-height:1.3}
+  .hz p{font-size:14px;color:var(--soluk)}
+  .hz .alt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;flex-wrap:wrap}
+  .hz .sure{font-size:13px;color:var(--soluk)}
+  .etiket{flex:none;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--vurgu2);color:#8a3e26}
+  .ekle{padding:7px 13px;border-radius:10px;border:1.5px solid var(--ana);color:var(--ana);font-weight:700;font-size:14px}
+  .hz.secili .ekle{background:var(--ana);color:#fff}
+  .bos{color:var(--soluk);padding:20px;text-align:center;border:1px dashed var(--cizgi);border-radius:14px}
+  .sepet{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--ana);color:#fff;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(31,38,31,.25);max-width:640px;margin:0 auto}
+  .sepet.acik{display:flex}
+  .sepet div{flex:1;min-width:0;font-size:14px}
+  .sepet b{display:block;font-size:15px}
+  .sepet .btn{padding:10px 14px;background:#fff;color:var(--ana)}
+  .perde{position:fixed;inset:0;background:rgba(20,26,20,.45);z-index:50;display:none;align-items:flex-end;justify-content:center}
+  .perde.acik{display:flex}
+  .pencere{background:var(--kart);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px 22px;max-height:92vh;overflow-y:auto}
+  .pencere h3{font-size:20px;margin-bottom:10px}
+  .satir{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--cizgi);font-size:15px}
+  .satir button{color:var(--kirmizi);font-size:13px;font-weight:700}
+  label{display:block;font-size:13px;font-weight:700;color:var(--soluk);margin:12px 0 5px}
+  .alan{width:100%;background:#fff;border:1px solid var(--cizgi);border-radius:12px;padding:11px 12px;outline:none}
+  .alan:focus{border-color:var(--ana)}
+  .iki{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .not{font-size:12px;color:var(--soluk);margin-top:8px}
+  /* bakım takvimi */
+  .bt{display:grid;gap:14px}
+  .tk{background:var(--kart);border:1px solid var(--cizgi);border-radius:20px;padding:16px}
+  .tk h3{font-size:17px;margin-bottom:4px}
+  .bakim{display:grid;gap:8px;margin-top:10px}
+  .bs{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;padding:10px;border:1px solid var(--cizgi);border-radius:14px;background:#fff}
+  .bs input[type=checkbox]{width:20px;height:20px;accent-color:var(--ana)}
+  .bs .ad{font-weight:700;font-size:15px}
+  .bs .ad small{font-weight:500;color:var(--soluk)}
+  .bs .det{grid-column:2;display:none;gap:8px;grid-template-columns:1fr 1fr}
+  .bs.on .det{display:grid}
+  .bs .det label{margin:4px 0 3px;font-size:12px}
+  .bs .det .alan{padding:8px 10px;font-size:14px}
+  .cips{display:flex;gap:6px;flex-wrap:wrap}
+  .cips button{padding:7px 11px;font-size:13px}
+  .ozet{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+  .ozet div{background:var(--ana2);border-radius:14px;padding:10px 12px}
+  .ozet b{display:block;font-size:24px;letter-spacing:-.02em}
+  .ozet span{font-size:12px;color:var(--soluk)}
+  .ziyaret{display:grid;gap:8px}
+  .zy{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;padding:10px;border-radius:14px;border:1px solid var(--cizgi);background:#fff}
+  .zy .tarih{text-align:center;background:var(--ana);color:#fff;border-radius:12px;padding:6px 0;line-height:1.1}
+  .zy .tarih b{display:block;font-size:20px}
+  .zy .tarih small{font-size:11px;opacity:.85}
+  .zy .ne{font-size:14px}
+  .zy .ne small{display:block;color:var(--soluk);font-size:12px}
+  .uyari{font-size:13px;background:var(--vurgu2);color:#7a3520;border-radius:12px;padding:9px 11px;margin-top:10px}
+  /* esnaf kartı */
+  .esnaf{width:100%;text-align:left;background:var(--ana);color:#eef2ea;border-radius:20px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:17px}
+  .esnaf span{font-size:22px;transition:transform .2s}
+  .esnaf.acik span{transform:rotate(45deg)}
+  .esnaf-ic{display:none;background:var(--kart);border:1px solid var(--cizgi);border-radius:0 0 20px 20px;padding:16px;margin-top:-10px}
+  .esnaf-ic.acik{display:block}
+  .esnaf-ic ol{padding-left:20px;display:grid;gap:10px}
+  .esnaf-ic li b{display:block}
+  .sss details{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+  .sss summary{font-weight:700;cursor:pointer}
+  .sss details p{color:var(--soluk);margin-top:6px;font-size:15px}
+  .il{display:grid;gap:14px}
+  iframe{width:100%;height:260px;border:0;border-radius:18px}
+  footer{padding:30px 0 100px;color:var(--soluk);font-size:13px;text-align:center}
+  @media(min-width:820px){
+    .hero .kap{grid-template-columns:1.2fr 1fr;align-items:center}
+    .bt{grid-template-columns:1fr 1fr;align-items:start}
+    .il{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="serit" data-k="serit">Dükkân Sitesi örnek tasarımıdır; isim, fiyat ve bilgiler temsilidir.</div>
+<header>
+  <div class="kap ust">
+    <a class="logo" href="#"><b data-k="ad" style="font-weight:inherit">Örnek Kuaför</b></a>
+    <span class="durum" id="durum"><i></i><em>...</em></span>
+    <a class="btn btn-wa" id="ustWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Yaz</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="kap">
+    <div>
+      <h1><span data-k="ilcenin">İstanbul'un</span> <em>kuaförü</em>.</h1>
+      <p>Kesim, fön, boya, röfle, keratin, gelin ve nişan saçı. Hizmetini seç, gününü yaz, randevu talebin tek mesajla salona gitsin.</p>
+      <div class="butonlar">
+        <a class="btn btn-ana" href="#hizmetler">Hizmet seç</a>
+        <a class="btn btn-cizgi" href="#takvim">Saç takvimimi çıkar</a>
+      </div>
+    </div>
+    <div class="bilgi">
+      <div class="bk koyu">
+        <div class="ufak">Çalışma saatleri</div>
+        <div class="buyuk">Pzt–Cmt 10:00–20:00 (örnek)</div>
+        <div class="ufak" id="durumUzun">...</div>
+        <div class="hafta" id="hafta"></div>
+      </div>
+      <div class="bk"><div class="buyuk">Gece de yazar</div><div class="ufak">Salon kapalıyken de müşteri hizmetini seçip mesajını bırakır.</div></div>
+      <div class="bk"><div class="buyuk">Tek mesaj</div><div class="ufak">Randevu talebi doğrudan salonun WhatsApp'ına düşer, cevabı salon verir.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="hizmetler">
+  <div class="kap">
+    <h2>Hizmetler, <em>seç ve iste</em></h2>
+    <p class="h2alt">Bir ya da birkaç hizmet seç. En altta randevu talebin hazırlanır, salonun WhatsApp'ına tek mesaj olarak gider. Fiyatlar salondan sorulur.</p>
+    <div class="sekmeler" id="sekmeler"></div>
+    <div class="arac">
+      <label class="ara" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ara" type="search" placeholder="Hizmet ara: fön, boya, keratin..." aria-label="Hizmet ara"></label>
+    </div>
+    <div class="altlar" id="altlar"></div>
+    <div style="height:12px"></div>
+    <div class="liste" id="liste"></div>
+    <p class="not">Hizmet adları ve süreler örnektir; salonun gerçek listesi ve fiyatlarıyla değişecek. Fiyat için "Fiyat sor".</p>
+  </div>
+</section>
+
+<section id="takvim" style="background:var(--kart);border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi)">
+  <div class="kap">
+    <h2>Saç takvimim: <em>boya dibi ne zaman gelir?</em></h2>
+    <p class="h2alt">Düzenli yaptırdığın işlemleri işaretle, en son ne zaman yaptırdığını yaz. Site önümüzdeki 3 ayın randevularını çıkarır, birbirine yakın olanları tek gelişte toplar. Planı salona gönder, telefon takvimine ekle.</p>
+    <div class="bt">
+      <div class="tk">
+        <h3>1. Düzenli bakımların</h3>
+        <div class="ufak" style="color:var(--soluk);font-size:13px">Aralıklar örnektir, salonla birlikte netleşir.</div>
+        <div class="bakim" id="bakim"></div>
+        <label>2. Hangi günler gelebilirsin?</label>
+        <div class="cips" id="gunTercih"></div>
+        <label>3. Hangi saat?</label>
+        <div class="cips" id="saatTercih"></div>
+        <label for="topla">Yakın randevuları birleştir</label>
+        <select id="topla" class="alan">
+          <option value="0">Birleştirme, her bakım kendi gününde</option>
+          <option value="4">±4 gün içindekileri tek gelişte topla</option>
+          <option value="7" selected>±7 gün içindekileri tek gelişte topla</option>
+        </select>
+      </div>
+      <div class="tk">
+        <h3>Önümüzdeki 3 ay</h3>
+        <div class="ozet">
+          <div><b id="oGelis">0</b><span>geliş</span></div>
+          <div><b id="oKazanc">0</b><span>geliş daha az (birleştirince)</span></div>
+        </div>
+        <div class="ziyaret" id="ziyaret"><div class="bos">Soldan en az bir bakım işaretle.</div></div>
+        <div id="uyari"></div>
+        <label for="tAd">Adın</label>
+        <input id="tAd" class="alan" placeholder="Ad Soyad">
+        <label style="display:flex;gap:8px;align-items:center;color:var(--yazi);font-weight:600"><input type="checkbox" id="hatirlat" checked style="width:18px;height:18px;accent-color:var(--ana)"> Her gelişten bir gün önce hatırlatma mesajı istiyorum</label>
+        <div class="butonlar">
+          <a class="btn btn-wa" id="planWa" href="#" target="_blank" rel="noopener">Planı salona gönder</a>
+          <button class="btn btn-cizgi" id="planIcs" type="button">Takvimime ekle (.ics)</button>
+        </div>
+        <p class="not">İlk randevu salon onaylayınca kesinleşir. Sonrakiler için salon hatırlatma yapar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="neden">
+  <div class="kap">
+    <button class="esnaf" id="esnafBtn" type="button">Salon sahibi misiniz? Bu site ne yapar? <span>+</span></button>
+    <div class="esnaf-ic" id="esnafIc">
+      <ol>
+        <li><b>Müşteriyi düzenli müşteriye çevirir.</b> Saç takvimi, müşterinin 3 aylık kesim/boya dibi/keratin gelişlerini sizin salonunuza bağlar. Plan WhatsApp'ınızda durur, hatırlatmayı siz atarsınız.</li>
+        <li><b>Telefonda vakit kaybettirmez.</b> "Hangi hizmet, hangi gün, kaç gibi" soruları mesaj gelmeden cevaplanmış olur.</li>
+        <li><b>Saatleriniz ve konumunuz herkesin önünde.</b> Haritada "kuaför <span data-k="ilce">İstanbul</span>" arayan yeni müşteri saatlerinizi, konumunuzu ve puanınızı tek sayfada bulur.</li>
+        <li><b>Aylık ücret yok, uygulama yok.</b> Randevu talepleri doğrudan sizin WhatsApp'ınıza gelir. Hizmet listesi ve fotoğraflar sizin salonunuzdan konur.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="sss" class="sss">
+  <div class="kap">
+    <h2>Sık sorulanlar</h2>
+    <p class="h2alt">Cevaplar örnektir, salondan teyit edilecek.</p>
+    <details><summary>Randevusuz gelebilir miyim?</summary><p>[salondan teyit] Örnek cevap: Müsaitlik varsa evet, ama Cumartesi için randevu öneriyoruz.</p></details>
+    <details><summary>Boya ya da röfle ne kadar sürer?</summary><p>[salondan teyit] Örnek cevap: Dip boya 1,5 saat, röfle ve balyaj saçın uzunluğuna göre 2-4 saat. Randevu talebinde süreyi biz söyleriz.</p></details>
+    <details><summary>Fiyatları nereden öğrenirim?</summary><p>Hizmeti seçip "Fiyat sor" mesajı gönderin, salon WhatsApp'tan bildirir. [salondan teyit]</p></details>
+    <details><summary>Mesajlara bir program mı cevap veriyor?</summary><p>Hayır. Sayfadaki buton sadece mesajı hazırlar; mesaj salonun kendi WhatsApp'ına gider ve cevabı salon verir. [salondan teyit]</p></details>
+    <details><summary>Gelin ve nişan saçı için deneme yapıyor musunuz?</summary><p>[salondan teyit] Örnek cevap: Evet, düğünden 1-2 hafta önce deneme randevusu öneriyoruz.</p></details>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="kap il">
+    <div>
+      <h2>Yol tarifi</h2>
+      <p class="h2alt"><span data-k="ilce">İstanbul</span></p>
+      <div class="bk" style="display:grid;gap:8px">
+        <div><b>Telefon / WhatsApp:</b> <a href="tel:+905419722563">05xx xxx xx xx</a></div>
+        <div><a href="https://maps.google.com/maps?q=%C4%B0stanbul&z=11&output=embed" target="_blank" rel="noopener" style="color:var(--vurgu);font-weight:700">Haritada aç →</a></div>
+      </div>
+    </div>
+    <iframe loading="lazy" title="Harita" src="https://maps.google.com/maps?q=%C4%B0stanbul&z=11&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer><span data-k="ad">Örnek Kuaför</span> · <span data-k="ilce">İstanbul</span><br>Bu sayfa örnek tasarımdır; salonun onayı olmadan yayımlanmış resmi site değildir.</footer>
+
+<div class="sepet" id="sepet">
+  <div><b id="sepetSay">0 hizmet</b><span id="sepetAd"></span></div>
+  <button class="btn" id="sepetAc" type="button">Randevu iste</button>
+</div>
+
+<div class="perde" id="perde">
+  <div class="pencere" role="dialog" aria-modal="true" aria-label="Randevu talebi">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>Randevu talebi</h3><button id="kapat" type="button" style="font-size:24px;padding:4px 8px" aria-label="Kapat">×</button></div>
+    <div id="secimler"></div>
+    <div class="iki">
+      <div><label for="rGun">Gün</label><input id="rGun" type="date" class="alan"></div>
+      <div><label for="rSaat">Saat</label><select id="rSaat" class="alan"></select></div>
+    </div>
+    <label for="rAd">Adın</label><input id="rAd" class="alan" placeholder="Ad Soyad">
+    <label for="rNot">Not (isteğe bağlı)</label><textarea id="rNot" class="alan" rows="2" placeholder="Örn. ilk kez geleceğim, hassas cildim var"></textarea>
+    <div class="butonlar"><a class="btn btn-wa" id="rWa" href="#" target="_blank" rel="noopener" style="flex:1">WhatsApp'tan gönder</a></div>
+    <p class="not">Talep salona gider; saat salon onaylayınca kesinleşir.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var TEL='905419722563';
+  var GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  var KISA=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+  var AYLAR=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  function wa(t){return 'https://wa.me/'+TEL+'?text='+encodeURIComponent(t);}
+  function $(i){return document.getElementById(i);}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  /* İstanbul saati: canlı açık/kapalı */
+  function ist(){var n=new Date();return new Date(n.getTime()+n.getTimezoneOffset()*60000+3*3600000);}
+  function durum(){
+    var d=ist(),dk=d.getHours()*60+d.getMinutes(),acik=d.getDay()!==0&&dk>=600&&dk<1200;
+    var el=$('durum');el.className='durum'+(acik?'':' kapali');
+    el.querySelector('em').textContent=acik?'Şu an açık':'Şu an kapalı';
+    $('durumUzun').textContent=acik?('Şu an açık · '+(dk>=1140?'kapanışa '+(1200-dk)+' dk var':'20:00\'ye kadar')):(d.getDay()===0?'Pazar kapalı (örnek) · Pazartesi 10:00':(dk<600?'Şu an kapalı · bugün 10:00\'da açılıyor':'Şu an kapalı · yarın 10:00\'da açılıyor'));
+    var h='';for(var i=1;i<=7;i++){var g=i%7;h+='<div class="'+(g===d.getDay()?'bu':'')+'">'+KISA[g]+'<small>'+(g===0?'kapalı':'10–20')+'</small></div>';}
+    $('hafta').innerHTML=h;
+  }
+  durum();setInterval(durum,60000);
+  $('ustWa').href=wa('Merhaba, siteden yazıyorum. Randevu almak istiyorum.');
+
+  /* Katalog */
+  var KAT=[['kesim','Kesim & fön'],['renk','Boya & röfle'],['bakim','Bakım'],['ozel','Gelin & özel gün'],['kas','Kaş & yüz'],['paket','Paketler']];
+  var H=[
+    ['kesim','Kesim','Saç kesimi','Yıkama dahil',45,1],
+    ['kesim','Kesim','Uç alma','Boy korunur',25,0],
+    ['kesim','Kesim','Kakül kesimi','',15,0],
+    ['kesim','Fön','Fön','Düz ya da dalgalı',30,1],
+    ['kesim','Fön','Maşa / dalga','',40,0],
+    ['renk','Boya','Dip boya','Kök rötuşu',75,1],
+    ['renk','Boya','Tüm saç boya','',105,0],
+    ['renk','Açma','Röfle','',150,0],
+    ['renk','Açma','Balyaj / ombre','Saç boyuna göre',180,1],
+    ['renk','Açma','Gölge / tonlama','Boya sonrası ton',45,0],
+    ['bakim','Bakım','Keratin bakımı','Düzleştirici etki',150,1],
+    ['bakim','Bakım','Botoks / onarıcı bakım','Kuru ve yıpranmış saça',90,0],
+    ['bakim','Bakım','Saç maskesi','Fön ile birlikte',30,0],
+    ['ozel','Gelin','Gelin saçı','Deneme ile',120,1],
+    ['ozel','Özel gün','Nişan / kına saçı','',75,1],
+    ['ozel','Özel gün','Topuz','Davet, düğün',60,0],
+    ['kas','Kaş','Kaş alımı (iple)','Yüz şekline göre',15,1],
+    ['kas','Kaş','Kaş boyama','',20,0],
+    ['kas','Yüz','Üst dudak / yüz ağdası','',15,0],
+    ['paket','Düzenli','Dip boya + kesim + fön','Ayda bir',120,1],
+    ['paket','Özel gün','Saç + kaş paketi','Davet öncesi',90,0],
+    ['paket','Özel gün','Gelin paketi','Deneme + düğün günü saç',180,0]
+  ];
+  var aktif='kesim',alt='Tümü',secili={};
+  function sekmeCiz(){
+    $('sekmeler').innerHTML=KAT.map(function(k){return '<button type="button" data-k="'+k[0]+'" class="'+(k[0]===aktif?'aktif':'')+'">'+k[1]+'</button>';}).join('');
+    var a=['Tümü'];H.forEach(function(h){if(h[0]===aktif&&a.indexOf(h[1])<0)a.push(h[1]);});
+    $('altlar').innerHTML=a.map(function(x){return '<button type="button" data-a="'+x+'" class="'+(x===alt?'aktif':'')+'">'+x+'</button>';}).join('');
+  }
+  function listeCiz(){
+    var q=$('ara').value.trim().toLocaleLowerCase('tr');
+    var r=H.map(function(h,i){return [h,i];}).filter(function(p){var h=p[0];
+      if(q)return (h[2]+' '+h[3]).toLocaleLowerCase('tr').indexOf(q)>=0;
+      return h[0]===aktif&&(alt==='Tümü'||h[1]===alt);});
+    $('liste').innerHTML=r.length?r.map(function(p){var h=p[0],i=p[1],s=!!secili[i];
+      return '<div class="hz'+(s?' secili':'')+'"><div class="ust2"><h3>'+esc(h[2])+'</h3>'+(h[5]?'<span class="etiket">Çok tercih edilen</span>':'')+'</div>'+(h[3]?'<p>'+esc(h[3])+'</p>':'')+
+      '<div class="alt"><span class="sure">~'+h[4]+' dk · Fiyat sor</span><button type="button" class="ekle" data-i="'+i+'">'+(s?'Seçildi ✓':'Ekle')+'</button></div></div>';}).join(''):'<div class="bos">Bu aramayla hizmet bulunamadı. Salona sorabilirsin.</div>';
+    sepetCiz();
+  }
+  $('sekmeler').onclick=function(e){var b=e.target.closest('button');if(!b)return;aktif=b.dataset.k;alt='Tümü';$('ara').value='';sekmeCiz();listeCiz();};
+  $('altlar').onclick=function(e){var b=e.target.closest('button');if(!b)return;alt=b.dataset.a;sekmeCiz();listeCiz();};
+  $('ara').oninput=listeCiz;
+  $('liste').onclick=function(e){var b=e.target.closest('.ekle');if(!b)return;var i=b.dataset.i;if(secili[i])delete secili[i];else secili[i]=1;listeCiz();};
+  function secList(){return Object.keys(secili).map(function(i){return H[i];});}
+  function sepetCiz(){
+    var s=secList(),dk=s.reduce(function(a,h){return a+h[4];},0);
+    $('sepet').className='sepet'+(s.length?' acik':'');
+    $('sepetSay').textContent=s.length+' hizmet · ~'+dk+' dk';
+    $('sepetAd').textContent=s.map(function(h){return h[2];}).join(', ');
+  }
+  /* Randevu penceresi */
+  (function(){var o='';for(var h=10;h<=19;h++){o+='<option>'+(h<10?'0':'')+h+':00</option>';if(h<19)o+='<option>'+h+':30</option>';}$('rSaat').innerHTML=o;})();
+  function isoGun(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  $('rGun').value=isoGun(ist());$('rGun').min=isoGun(ist());
+  function rMesaj(){
+    var s=secList(),g=$('rGun').value,gt=g?new Date(g+'T12:00:00'):null;
+    var t='Merhaba, siteden randevu talebi:\n'+s.map(function(h){return '- '+h[2]+' (~'+h[4]+' dk)';}).join('\n')+
+      '\nGün: '+(gt?gt.getDate()+' '+AYLAR[gt.getMonth()]+' '+GUNLER[gt.getDay()]:'-')+' · Saat: '+$('rSaat').value+
+      '\nAd: '+($('rAd').value.trim()||'-')+($('rNot').value.trim()?'\nNot: '+$('rNot').value.trim():'')+'\nFiyat bilgisi de alabilir miyim?';
+    $('rWa').href=wa(t);
+  }
+  $('sepetAc').onclick=function(){
+    $('secimler').innerHTML=secList().map(function(h){return '<div class="satir"><span>'+esc(h[2])+' · ~'+h[4]+' dk</span></div>';}).join('');
+    $('perde').className='perde acik';rMesaj();};
+  $('kapat').onclick=function(){$('perde').className='perde';};
+  $('perde').onclick=function(e){if(e.target.id==='perde')$('perde').className='perde';};
+  ['rGun','rSaat','rAd','rNot'].forEach(function(i){$(i).addEventListener('input',rMesaj);$(i).addEventListener('change',rMesaj);});
+
+  /* Bakım takvimi */
+  var B=[
+    ['kesim','Saç kesimi',56,45],
+    ['dip','Dip boya',35,75],
+    ['fon','Fön',7,30],
+    ['keratin','Keratin bakımı',100,150],
+    ['kas','Kaş alımı',21,15],
+    ['balyaj','Balyaj / röfle tazeleme',90,150]
+  ];
+  var bOn={kesim:1,dip:1,kas:1},gunT='Fark etmez',saatT='Öğleden sonra';
+  var bugun=ist();bugun.setHours(12,0,0,0);
+  function gunEkle(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+  $('bakim').innerHTML=B.map(function(b){var son=isoGun(gunEkle(bugun,-Math.round(b[2]*0.6)));
+    return '<div class="bs'+(bOn[b[0]]?' on':'')+'" data-b="'+b[0]+'"><input type="checkbox" aria-label="'+b[1]+'"'+(bOn[b[0]]?' checked':'')+'><div class="ad">'+b[1]+' <small>· ~'+b[3]+' dk</small></div>'+
+    '<div class="det"><div><label>Son yaptırdığım</label><input type="date" class="alan son" value="'+son+'" max="'+isoGun(bugun)+'"></div><div><label>Ne sıklıkla</label><select class="alan ara2">'+
+    [14,21,28,35,42,60].map(function(v){return '<option value="'+v+'"'+(v===b[2]?' selected':'')+'>'+(v%7===0?(v/7)+' haftada bir':v+' günde bir')+'</option>';}).join('')+'</select></div></div></div>';}).join('');
+  function cips(id,arr,get,set){var el=$(id);function c(){el.innerHTML=arr.map(function(x){return '<button type="button" class="'+(x===get()?'aktif':'')+'">'+x+'</button>';}).join('');}
+    c();el.onclick=function(e){var b=e.target.closest('button');if(!b)return;set(b.textContent);c();hesap();};}
+  cips('gunTercih',['Fark etmez','Hafta içi','Hafta sonu'],function(){return gunT;},function(v){gunT=v;});
+  cips('saatTercih',['Sabah (10-13)','Öğleden sonra','Akşam (17-20)'],function(){return saatT;},function(v){saatT=v;});
+  function uygun(d){var g=d.getDay(),hs=(g===0||g===6);if(gunT==='Hafta içi'&&hs)return false;if(gunT==='Hafta sonu'&&!hs)return false;return true;}
+  function kaydir(d){var x=new Date(d);for(var i=0;i<7&&!uygun(x);i++)x=gunEkle(x,1);if(x<bugun)x=new Date(bugun);while(!uygun(x))x=gunEkle(x,1);return x;}
+  var son90=gunEkle(bugun,90),plan=[];
+  function hesap(){
+    var ol=[];
+    Array.prototype.forEach.call(document.querySelectorAll('.bs'),function(el){
+      var on=el.querySelector('input[type=checkbox]').checked;el.classList.toggle('on',on);if(!on)return;
+      var b=B.filter(function(x){return x[0]===el.dataset.b;})[0];
+      var s=el.querySelector('.son').value,ar=+el.querySelector('.ara2').value;
+      var d=s?new Date(s+'T12:00:00'):new Date(bugun);d=gunEkle(d,ar);
+      if(d<bugun)d=new Date(bugun);
+      while(d<=son90){ol.push({t:new Date(d),ad:b[1],dk:b[3]});d=gunEkle(d,ar);}
+    });
+    ol.sort(function(a,b){return a.t-b.t;});
+    var ham=ol.length,pen=+$('topla').value,grup=[];
+    ol.forEach(function(o){var g=grup[grup.length-1];
+      if(g&&pen&&(o.t-g.ilk)/864e5<=pen*2&&g.isler.map(function(x){return x.ad;}).indexOf(o.ad)<0){g.isler.push(o);}
+      else grup.push({ilk:o.t,isler:[o]});});
+    plan=grup.map(function(g){var ts=g.isler.map(function(x){return +x.t;}),orta=new Date(ts.reduce(function(a,b){return a+b;},0)/ts.length);
+      orta.setHours(12,0,0,0);return {t:kaydir(orta),isler:g.isler};});
+    $('oGelis').textContent=plan.length;$('oKazanc').textContent=Math.max(0,ham-plan.length);
+    if(!plan.length){$('ziyaret').innerHTML='<div class="bos">Soldan en az bir bakım işaretle.</div>';$('uyari').innerHTML='';}
+    else{
+      $('ziyaret').innerHTML=plan.map(function(p){var dk=p.isler.reduce(function(a,x){return a+x.dk;},0);
+        return '<div class="zy"><div class="tarih"><b>'+p.t.getDate()+'</b><small>'+AYLAR[p.t.getMonth()]+' · '+KISA[p.t.getDay()]+'</small></div><div class="ne">'+p.isler.map(function(x){return esc(x.ad);}).join(' + ')+'<small>~'+dk+' dk · '+saatT+'</small></div></div>';}).join('');
+      var uzun=plan.filter(function(p){return p.isler.reduce(function(a,x){return a+x.dk;},0)>150;}).length;
+      $('uyari').innerHTML=uzun?'<div class="uyari">'+uzun+' gelişte işlem 2,5 saati geçiyor. Bunları sabah saatine almak daha rahat olur.</div>':'';
+    }
+    planMesaj();
+  }
+  function planMesaj(){
+    var t='Merhaba, siteden düzenli bakım planımı gönderiyorum (önümüzdeki 3 ay, '+plan.length+' geliş):\n'+
+      plan.map(function(p){return '- '+p.t.getDate()+' '+AYLAR[p.t.getMonth()]+' '+KISA[p.t.getDay()]+': '+p.isler.map(function(x){return x.ad;}).join(' + ');}).join('\n')+
+      '\nGün tercihi: '+gunT+' · Saat: '+saatT+'\nAd: '+($('tAd').value.trim()||'-')+
+      ($('hatirlat').checked?'\nHer gelişten bir gün önce hatırlatma yazar mısınız?':'')+'\nİlk randevuyu onaylayabilir misiniz? Fiyat bilgisi de rica ederim.';
+    $('planWa').href=wa(t);
+  }
+  $('bakim').addEventListener('change',hesap);$('bakim').addEventListener('input',hesap);
+  $('topla').onchange=hesap;$('tAd').oninput=planMesaj;$('hatirlat').onchange=planMesaj;
+  $('planIcs').onclick=function(){
+    if(!plan.length)return;
+    var bas={'Sabah (10-13)':'110000','Öğleden sonra':'140000','Akşam (17-20)':'170000'}[saatT];
+    var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ornek//bakim//TR'];
+    plan.forEach(function(p,i){var g=p.t.getFullYear()+String(p.t.getMonth()+1).padStart(2,'0')+String(p.t.getDate()).padStart(2,'0');
+      L.push('BEGIN:VEVENT','UID:bakim-'+g+'-'+i+'@ornek','DTSTAMP:'+g+'T000000','DTSTART;TZID=Europe/Istanbul:'+g+'T'+bas,'DURATION:PT'+p.isler.reduce(function(a,x){return a+x.dk;},0)+'M',
+        'SUMMARY:Güzellik salonu: '+p.isler.map(function(x){return x.ad;}).join(' + '),'LOCATION:'+((window.KISI||{}).ad||'Salon'),
+        'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Yarın salon randevun var','END:VALARM','END:VEVENT');});
+    L.push('END:VCALENDAR');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='bakim-takvimim.ics';document.body.appendChild(a);a.click();a.remove();
+  };
+  $('esnafBtn').onclick=function(){this.classList.toggle('acik');$('esnafIc').classList.toggle('acik');};
+  sekmeCiz();listeCiz();hesap();
+})();
+</script>
+</body>
+</html>

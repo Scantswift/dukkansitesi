@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Örnek Oto Yıkama · İstanbul</title>
+<meta property="og:title" content="Dükkânınız için örnek site">
+<meta property="og:description" content="Açıp bakın, adınız üstünde. Fiyat ve bilgiler temsilidir.">
+<script src="../kisi.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--r:#0f6f8f;--a:#f1f7f9;--k:#0c2029;--s:color-mix(in srgb,var(--k) 68%,var(--a));--c:color-mix(in srgb,var(--k) 14%,var(--a))}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16px/1.55 Inter,system-ui,sans-serif;background:var(--a);color:var(--k);-webkit-text-size-adjust:100%}
+h1,h2{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.kap{max-width:1040px;margin:auto;padding:0 20px}
+.serit{background:var(--k);color:var(--a);text-align:center;font-size:13px;font-weight:600;padding:9px 14px}
+header .kap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:66px}
+.logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;color:var(--k);text-decoration:none}
+.dr{font-size:13px;font-weight:600;white-space:nowrap;display:flex;gap:7px;align-items:center}.dr i{width:9px;height:9px;border-radius:9px;background:#1f9d5b}.dr.kp i{background:#c0392b}
+.hero{background:var(--r);color:#fff;padding:58px 0 64px}
+.hero h1{font-size:clamp(44px,12vw,92px)}.hero p{max-width:34em;margin:20px 0 28px;font-size:18px}
+.btn{display:inline-block;background:var(--k);color:#fff;font-weight:700;padding:15px 24px;border-radius:10px;text-decoration:none;text-align:center;transition:transform .15s}.btn:active{transform:scale(.97)}
+.hero .btn{background:#fff;color:var(--k)}
+section{padding:56px 0}h2{font-size:clamp(30px,7vw,46px)}.alt{color:var(--s);margin:10px 0 24px}
+.arac{background:#fff;border:1px solid var(--c);border-radius:16px;padding:22px;display:grid;gap:22px}
+.arac label,.et{font-weight:700;display:block;margin-bottom:10px}
+.cp{display:flex;flex-wrap:wrap;gap:8px}.cp button{min-height:46px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--c);font-weight:600;background:#fff}.cp button[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
+input[type=range]{width:100%;accent-color:var(--r);height:32px}
+textarea,input[type=text],input[type=date]{width:100%;border:1.5px solid var(--c);border-radius:10px;padding:12px;background:#fff}
+.sn{background:var(--k);color:#fff;border-radius:12px;padding:20px}.sn b{display:block;font:800 clamp(34px,9vw,52px)/1.05 "Bricolage Grotesque"}.sn span{opacity:.86}
+.wa{background:#1c7d47;width:100%}
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));column-gap:36px}.ls div{display:flex;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--c)}.ls b{font-size:17px}.ls small{color:var(--s);font-size:14px;text-align:right}
+.sh{background:#fff}.iki{display:grid;gap:28px}.saat{display:grid;gap:0}.saat div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--c)}
+iframe{width:100%;height:280px;border:0;border-radius:14px}
+.kz li{margin:0 0 12px 20px}footer{padding:28px 20px 40px;text-align:center;font-size:14px;color:var(--s)}.nt{font-size:14px;color:var(--s);margin-top:14px}
+@media(min-width:800px){.iki{grid-template-columns:1fr 1fr}.hero{padding:90px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="serit" data-k="serit">Dükkân Sitesi örnek tasarımıdır; isim, fiyat ve bilgiler temsilidir.</div>
+<header><div class="kap"><a class="logo" href="#"><span data-k="ad">Örnek Oto Yıkama</span></a><span class="dr" id="dr"><i></i><span></span></span></div></header>
+<div class="hero"><div class="kap"><h1 id="h1"></h1><p id="lead"></p><a class="btn" href="#arac" id="cta"></a></div></div>
+<section id="arac"><div class="kap"><h2 id="aAd"></h2><p class="alt" id="aAlt"></p><div class="arac" id="kutu"></div><p class="nt">Hesap ve süreler örnektir, dükkânın kendi ölçüsüyle değişecek.</p></div></section>
+<section class="sh"><div class="kap"><h2 id="lAd"></h2><div class="ls" id="ls" style="margin-top:20px"></div><p class="nt">Liste örnektir. Gerçek ürün, fiyat ve fotoğraflar dükkândan alınır.</p></div></section>
+<section><div class="kap iki"><div><h2>Nerede, ne zaman?</h2><p class="alt"><span data-k="ilce">İstanbul</span></p><div class="saat" id="st"></div><p class="nt">Saatler örnektir.</p></div><iframe loading="lazy" title="Harita" src="https://maps.google.com/maps?q=%C4%B0stanbul&z=11&output=embed"></iframe></div></section>
+<section class="sh"><div class="kap"><h2>Dükkân sahibine ne kazandırır?</h2><ul class="kz" id="kz" style="margin-top:20px"></ul></div></section>
+<footer>© <span data-k="ad">Örnek Oto Yıkama</span> · <span data-k="ilce">İstanbul</span><br>Bu sayfa örnek tasarımdır, resmi site değildir.</footer>
+<script>
+const V={"tip": "oto", "ad": "Örnek Oto Yıkama", "renk": "#0f6f8f", "acik": "#f1f7f9", "koyu": "#0c2029", "h1": ["Sıra bekleme,", "saatini ayır."], "lead": "Aracını ve yıkamayı seç, saatini ayır. Kaçta bırakıp kaçta alacağını baştan gör.", "cta": "Saat ayır", "aracAd": "Yıkamanı ayarla", "aracAlt": "Aracı, paketi ve saati seç.", "listeAd": "Yıkama paketleri", "liste": [["Dış yıkama", "Köpük, durulama, kurulama"], ["İç dış yıkama", "Süpürge, cam, torpido"], ["Detaylı temizlik", "Koltuk, tavan, bagaj"], ["Motor temizliği", "Korumalı"], ["Pasta cila", "Boya durumuna göre"], ["Koltuk yıkama", "Kuruma süresiyle"]], "yarar": ["Boş saatler dolar, müşteri kalabalık saat yerine uygun saati seçer.", "Müşteri kaçta alacağını bilir, dükkânda beklemez, telefon açmaz."]},TEL="905419722563",$=i=>document.getElementById(i),d={};
+$("h1").innerHTML=V.h1.join("<br>");$("lead").textContent=V.lead;$("cta").textContent=V.cta;$("aAd").textContent=V.aracAd;$("aAlt").textContent=V.aracAlt;$("lAd").textContent=V.listeAd;
+$("ls").innerHTML=V.liste.map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
+$("kz").innerHTML=V.yarar.concat(["Haritada sizi bulan kişi saatinizi, yerinizi ve işinizi tek sayfada görür."]).map(x=>`<li>${x}</li>`).join("");
+const p=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Istanbul"})),ac=p.getDay()!==0&&p.getHours()>=9&&p.getHours()<20;$("dr").className="dr"+(ac?"":" kp");$("dr").lastChild.textContent=ac?"Şu an açık":"Şu an kapalı";
+$("st").innerHTML=[["Pazartesi – Cumartesi","09:00 – 20:00"],["Pazar","Kapalı"]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+const cip=(k,ad,s,cok)=>`<div><span class="et">${ad}</span><div class="cp" data-g="${k}"${cok?" data-cok":""}>${s.map(x=>`<button type="button" aria-pressed="false">${x}</button>`).join("")}</div></div>`;
+const kg=n=>n.toFixed(1).replace(".",",").replace(",0","")+" kg";
+const T={
+ kasap:{ic:`<div><label for="ks">Kaç kişi? <span id="ksY">8</span></label><input type="range" id="ks" min="2" max="40" value="8"></div>`+cip("ne","Ne yapacaksın?",["Mangal","Köfte","Kavurma","Haşlama"]),ilk:{ne:"Mangal"},
+  hes(){const n=+$("ks").value,g={Mangal:300,Köfte:200,Kavurma:250,Haşlama:250}[d.ne],t=n*g/1000;$("ksY").textContent=n;
+   const b=d.ne==="Mangal"?`Pirzola ${kg(t*.4)} · köfte ${kg(t*.3)} · kanat ${kg(t*.3)}`:`Kişi başı ${g} gram`;return[kg(t),b,`${n} kişilik ${d.ne.toLocaleLowerCase("tr")} için ${kg(t)} et istiyorum (${b}).`]}},
+ cicek:{ic:cip("kim","Kime?",["Eşime","Anneme","Arkadaşıma","İş yerine"])+cip("ne","Ne için?",["Doğum günü","Yıl dönümü","Geçmiş olsun","Açılış","İçimden geldi"])+`<div><label for="kart">Kart yazısı</label><textarea id="kart" rows="3"></textarea></div>`,ilk:{kim:"Eşime",ne:"Doğum günü"},
+  kart(){const y={Eşime:{"Doğum günü":"İyi ki doğdun, iyi ki benimlesin.","Yıl dönümü":"Seninle geçen her yıl, en güzeli.","Geçmiş olsun":"Çabuk iyileş, evin neşesi eksik.","Açılış":"Seninle gurur duyuyorum. Hayırlı olsun.","İçimden geldi":"Sebebi yok. Aklıma geldin."},Anneme:{"Doğum günü":"İyi ki doğdun annem, iyi ki varsın.","Yıl dönümü":"Nice yıllara, hep birlikte.","Geçmiş olsun":"Geçmiş olsun annem, bir an önce ayağa kalk.","Açılış":"Emeğine sağlık annem, hayırlı olsun.","İçimden geldi":"Sebebi yok annem, içimden geldi."}};
+   $("kart").value=(y[d.kim]||{"Doğum günü":"İyi ki doğdun! Nice güzel yıllara.","Yıl dönümü":"Nice mutlu yıllara.","Geçmiş olsun":"Geçmiş olsun, en kısa zamanda iyi haberini bekliyoruz.","Açılış":"Hayırlı olsun, bol kazançlar dileriz.","İçimden geldi":"Güzel bir gün olsun diye."})[d.ne]},
+  hes(){return["Kartın hazır",`${d.kim} · ${d.ne}`,`Çiçek siparişi: ${d.kim}, ${d.ne}.\nKart: "${$("kart").value}"`]}},
+ terzi:{ic:cip("ne","Hangi parça?",["Pantolon","Ceket","Elbise","Mont","Perde"])+cip("is","Ne yapılacak?",["Kısaltma","Daraltma","Genişletme","Fermuar","Astar","Yırtık"],1)+cip("zm","Ne zamana lazım?",["Bugün yarın","Bu hafta","Acelem yok"]),ilk:{ne:"Pantolon",is:["Kısaltma"],zm:"Bu hafta"},
+  hes(){return[`${d.is.length||"0"} iş seçildi`,`${d.ne}: ${d.is.join(", ")||"iş seç"} · ${d.zm}`,`${d.ne} için ${d.is.join(", ").toLocaleLowerCase("tr")} yaptırmak istiyorum. Zaman: ${d.zm}. Fotoğrafını ekliyorum.`]}},
+ oto:{ic:cip("ne","Aracın?",["Sedan","SUV","Hafif ticari"])+cip("pk","Yıkama",["Dış yıkama","İç dış","Detaylı"])+cip("st","Bırakma saati",["09:30","11:00","13:30","15:00","17:00"]),ilk:{ne:"Sedan",pk:"İç dış",st:"11:00"},
+  hes(){const s={"Dış yıkama":20,"İç dış":45,Detaylı:180}[d.pk]+({Sedan:0,SUV:10,"Hafif ticari":15}[d.ne]),[h,m]=d.st.split(":").map(Number),t=h*60+m+s,al=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
+   return[`${al} hazır`,`${d.st} bırak, ~${s} dk sürer · ${d.ne}, ${d.pk.toLocaleLowerCase("tr")}`,`${d.ne} aracım için ${d.pk.toLocaleLowerCase("tr")} yıkama istiyorum. ${d.st} uygun mu?`]}}
+}[V.tip];
+$("kutu").innerHTML=T.ic+`<div class="sn" aria-live="polite"><b id="s1"></b><span id="s2"></span></div><a class="btn wa" id="wa" target="_blank" rel="noopener">WhatsApp'tan gönder</a>`;
+Object.assign(d,T.ilk);
+function ciz(){document.querySelectorAll(".cp").forEach(g=>g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",[].concat(d[g.dataset.g]).includes(b.textContent))));
+ const[a,b,m]=T.hes();$("s1").textContent=a;$("s2").textContent=b;$("wa").href="https://wa.me/"+TEL+"?text="+encodeURIComponent("Merhaba, siteden yazıyorum. "+m)}
+document.querySelectorAll(".cp").forEach(g=>g.onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=g.dataset.g,v=b.textContent;
+ if("cok" in g.dataset)d[k]=d[k].includes(v)?d[k].filter(x=>x!==v):d[k].concat(v);else d[k]=v;if(T.kart)T.kart();ciz()});
+$("kutu").addEventListener("input",ciz);if(T.kart)T.kart();ciz();
+</script>
+</body>
+</html>

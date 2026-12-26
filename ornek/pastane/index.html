@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#1f3b2d">
 <meta name="description" content="İstanbul Merkez'de baklava, tatlı ve pasta. Kaç kişi geleceğini yaz, ne kadar alman gerektiğini hesaplayalım, siparişin WhatsApp'tan gelsin.">
 <title>Örnek Pastane · İstanbul</title>
+<meta property="og:title" content="Dükkânınız için örnek site">
+<meta property="og:description" content="Açıp bakın, adınız üstünde. Fiyat ve bilgiler temsilidir.">
+<script src="../kisi.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0D14'/%3E%3Cpath d='M14 24h36v6H14z' fill='%232F7BFF'/%3E%3Cpath d='M14 33h36v3H14zm0 6h36v3H14zm0 6h36v3H14z' fill='%23E8ECF4' opacity='.85'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -172,11 +175,11 @@ footer{padding:30px 16px 90px;text-align:center;font-size:13px;color:var(--muted
 </style>
 </head>
 <body>
-<div class="strip">Dükkân Sitesi örnek tasarımıdır; isim, fiyat ve bilgiler temsilidir.</div>
+<div class="strip" data-k="serit">Dükkân Sitesi örnek tasarımıdır; isim, fiyat ve bilgiler temsilidir.</div>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#"><i>◆</i>Örnek Pastane</a>
+    <a class="logo" href="#"><i>◆</i><span data-k="ad">Örnek Pastane</span></a>
     <nav>
       <a href="#hesap">İkram hesabı</a>
       <a href="#urunler">Ürünler</a>
@@ -192,10 +195,10 @@ footer{padding:30px 16px 90px;text-align:center;font-size:13px;color:var(--muted
     <div>
       <div class="badges">
         <span class="badge" id="openBadge"><span class="dot"></span><span id="openTxt">Saat kontrol ediliyor</span></span>
-        <span class="badge star">★ 5,0 · 22 oy (örnek)</span>
+        <span class="badge star" data-k-sil>★ 5,0 · 22 oy (örnek)</span>
         <span class="badge">Teslimat var</span>
       </div>
-      <h1>İstanbul'in <em>baklavası</em>,<br>sabah 6'dan gece yarısına.</h1>
+      <h1><span data-k="ilcenin">İstanbul'un</span> <em>baklavası</em>,<br>sabah 6'dan gece yarısına.</h1>
       <p class="lead">Misafir mi geliyor? Kaç kişi olacağını yaz, ne kadar baklava ve pasta gerektiğini hesaplayalım. Siparişin tek mesajla WhatsApp'tan bize gelsin.</p>
       <div class="cta">
         <a class="btn gold" href="#hesap">Kaç kilo almalıyım?</a>
@@ -204,7 +207,7 @@ footer{padding:30px 16px 90px;text-align:center;font-size:13px;color:var(--muted
     </div>
     <div class="herocard" aria-label="Kısa bilgi">
       <h3>Her gün açığız</h3>
-      <p class="mini">Örnek Mah., İstanbul</p>
+      <p class="mini"><span data-k="ilce">İstanbul</span></p>
       <div class="hrow"><span>Çalışma saati</span><b>Her gün 06:00 – 00:00</b></div>
       <div class="hrow"><span>Teslimat</span><b>Var · bölge [dükkândan teyit]</b></div>
       <div class="hrow"><span>Sipariş</span><b>WhatsApp · telefon</b></div>
@@ -299,7 +302,7 @@ footer{padding:30px 16px 90px;text-align:center;font-size:13px;color:var(--muted
     <div class="box">
       <h3>Yolu tarif</h3>
       <div class="map"><iframe loading="lazy" title="Harita" src="https://maps.google.com/maps?q=%C4%B0stanbul&z=11&output=embed"></iframe></div>
-      <p class="small" style="margin-top:10px">Örnek Mah., İstanbul</p>
+      <p class="small" style="margin-top:10px"><span data-k="ilce">İstanbul</span></p>
       <p class="quote">"Örnek müşteri yorumu: haritalardaki gerçek yorumlarınız burada görünür."</p>
       <p class="small">Örnek yorum</p>
     </div>
@@ -332,7 +335,7 @@ footer{padding:30px 16px 90px;text-align:center;font-size:13px;color:var(--muted
   </div>
 </section>
 
-<footer>© Örnek Pastane · İstanbul<br>Bu sayfa örnek tasarımdır; dükkânın onayı olmadan yayımlanmış resmi site değildir. Ürünler, görseller ve SSS cevapları örnektir.</footer>
+<footer>© <span data-k="ad">Örnek Pastane</span> · <span data-k="ilce">İstanbul</span><br>Bu sayfa örnek tasarımdır; dükkânın onayı olmadan yayımlanmış resmi site değildir. Ürünler, görseller ve SSS cevapları örnektir.</footer>
 
 <button class="btn green fab" type="button" onclick="openCart()" aria-label="Sepeti aç">Sepet · <span id="cnt2">0</span></button>
 

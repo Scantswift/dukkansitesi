@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#7a2e1f">
 <meta name="description" content="İstanbul Merkez'de ev yemekleri, kahvaltı ve tost. Ekibinle toplu öğle siparişi ver, liste tek mesajla WhatsApp'tan gelsin.">
 <title>Örnek Kafe · İstanbul</title>
+<meta property="og:title" content="Dükkânınız için örnek site">
+<meta property="og:description" content="Açıp bakın, adınız üstünde. Fiyat ve bilgiler temsilidir.">
+<script src="../kisi.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0D14'/%3E%3Cpath d='M14 24h36v6H14z' fill='%232F7BFF'/%3E%3Cpath d='M14 33h36v3H14zm0 6h36v3H14zm0 6h36v3H14z' fill='%23E8ECF4' opacity='.85'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -173,9 +176,9 @@ footer{padding:30px 16px 90px;text-align:center;font-size:13px;color:var(--muted
 <style>.order-list{display:grid;gap:8px;margin-top:10px}.orow{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:center}.orow input,.orow select{padding:9px 10px;font-size:14px}.orow button{border:0;background:var(--pist-soft);width:36px;height:40px;border-radius:10px;cursor:pointer;font-size:16px}@media(max-width:520px){.orow{grid-template-columns:1fr 1fr auto}}.today{background:var(--gold-soft);border:1.5px dashed #e8c77f;border-radius:16px;padding:14px;margin-bottom:16px}.today b{color:var(--green)}</style>
 </head>
 <body>
-<div class="strip">Dükkân Sitesi örnek tasarımıdır; isim, fiyat ve bilgiler temsilidir.</div>
+<div class="strip" data-k="serit">Dükkân Sitesi örnek tasarımıdır; isim, fiyat ve bilgiler temsilidir.</div>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#"><i>☕</i>Örnek Kafe</a>
+  <a class="logo" href="#"><i>☕</i><span data-k="ad">Örnek Kafe</span></a>
   <nav><a href="#ekip">Ekip siparişi</a><a href="#menu">Menü</a><a href="#saat">Saatler</a><a href="#sss">SSS</a>
   <button class="cartbtn" type="button" onclick="openCart()" aria-label="Sepeti aç">Sepet <b id="cnt">0</b></button></nav>
 </div></header>
@@ -184,16 +187,16 @@ footer{padding:30px 16px 90px;text-align:center;font-size:13px;color:var(--muted
   <div>
     <div class="badges">
       <span class="badge" id="openBadge"><span class="dot"></span><span id="openTxt">Saat kontrol ediliyor</span></span>
-      <span class="badge star">★ 4,9 · 16 oy (örnek)</span>
+      <span class="badge star" data-k-sil>★ 4,9 · 16 oy (örnek)</span>
       <span class="badge">Paket + al-götür</span>
     </div>
-    <h1>Ev yemeği gibi.<br><em>Çünkü ev yemeği.</em></h1>
+    <h1><span data-k-yaz="Siparişin hazır,">Ev yemeği gibi.</span><br><em data-k-yaz="sen gelmeden.">Çünkü ev yemeği.</em></h1>
     <p class="lead">Sabah 07:30'da kahvaltı, öğlen günün tenceresi, arada tost. Ekibin için tek seferde sipariş topla, liste WhatsApp'tan bize gelsin.</p>
     <div class="cta"><a class="btn gold" href="#ekip">Ekip siparişi topla</a><a class="btn ghost" href="#menu">Menüye bak</a></div>
   </div>
   <div class="herocard" aria-label="Kısa bilgi">
     <h3>Bugün ocakta</h3>
-    <p class="mini">Örnek Mah., İstanbul</p>
+    <p class="mini"><span data-k="ilce">İstanbul</span></p>
     <div class="hrow"><span>Çalışma saati</span><b>Pzt-Cmt 07:30 – 20:00</b></div>
     <div class="hrow"><span>Pazar</span><b>Kapalı</b></div>
     <div class="hrow"><span>Paket servis</span><b>Var · bölge [teyit]</b></div>
@@ -243,7 +246,7 @@ footer{padding:30px 16px 90px;text-align:center;font-size:13px;color:var(--muted
     <table id="hours"></table><p class="small">Saatler örnek bilgilerdir [işletmeden teyit].</p></div>
   <div class="box"><h3>Yolu tarif</h3>
     <div class="map"><iframe loading="lazy" title="Harita" src="https://maps.google.com/maps?q=%C4%B0stanbul&z=11&output=embed"></iframe></div>
-    <p class="small" style="margin-top:10px">Örnek Mah., İstanbul Üçyüzlü metro ~930 m</p>
+    <p class="small" style="margin-top:10px"><span data-k="ilce">İstanbul</span></p>
     <p class="quote">"Örnek müşteri yorumu: haritalardaki gerçek yorumlarınız burada görünür."</p><p class="small">Örnek yorum</p></div>
 </div></section>
 
@@ -265,7 +268,7 @@ footer{padding:30px 16px 90px;text-align:center;font-size:13px;color:var(--muted
   <details><summary>Fiyatlar ne kadar?</summary><p>Menü güne göre değiştiği için "Fiyat sor" yazdık. Siparişinizi gönderin, toplamı yazalım.</p></details>
 </div></section>
 
-<footer>© Örnek Kafe · İstanbul<br>Bu sayfa örnek tasarımdır; işletmenin onayı olmadan yayımlanmış resmi site değildir. Ürünler ve SSS cevapları örnektir.</footer>
+<footer>© <span data-k="ad">Örnek Kafe</span> · <span data-k="ilce">İstanbul</span><br>Bu sayfa örnek tasarımdır; işletmenin onayı olmadan yayımlanmış resmi site değildir. Ürünler ve SSS cevapları örnektir.</footer>
 <button class="btn green fab" type="button" onclick="openCart()" aria-label="Sepeti aç">Sepet · <span id="cnt2">0</span></button>
 
 <div class="drawer" id="drawer" aria-hidden="true"><div class="bg" onclick="closeCart()"></div>

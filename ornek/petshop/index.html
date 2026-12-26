@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#123c35">
 <title>Örnek Pet Shop · İstanbul · Mama, kum, aksesuar · Adrese servis</title>
+<meta property="og:title" content="Dükkânınız için örnek site">
+<meta property="og:description" content="Açıp bakın, adınız üstünde. Fiyat ve bilgiler temsilidir.">
+<script src="../kisi.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0D14'/%3E%3Cpath d='M14 24h36v6H14z' fill='%232F7BFF'/%3E%3Cpath d='M14 33h36v3H14zm0 6h36v3H14zm0 6h36v3H14z' fill='%23E8ECF4' opacity='.85'/%3E%3C/svg%3E">
 <meta name="description" content="Mahallenin pet shop'u. Sepetini hazırla, WhatsApp'tan gönder, adresine gelsin. Düzenli mama teslimatı.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -155,13 +158,13 @@
 </head>
 <body>
 
-<div class="serit">Dükkân Sitesi örnek tasarımıdır; isim, fiyat ve bilgiler temsilidir.</div>
+<div class="serit" data-k="serit">Dükkân Sitesi örnek tasarımıdır; isim, fiyat ve bilgiler temsilidir.</div>
 
 <header>
   <div class="kap ust">
     <a href="#" class="logo">
       <svg class="pati" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="9" r="2.2"/><circle cx="10" cy="5.5" r="2.2"/><circle cx="14" cy="5.5" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M12 10.5c-3.3 0-6 3.4-6 6.2 0 1.8 1.4 2.8 3 2.8 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 3-1 3-2.8 0-2.8-2.7-6.2-6-6.2Z"/></svg>
-      Örnek <span>Pet</span>
+      <b data-k="ad" style="font-weight:inherit">Örnek Pet</b>
     </a>
     <span class="durum" id="durum"><i></i><span>Açık</span></span>
     <button class="sepet-ust" id="sepetUst" aria-label="Sepet">
@@ -174,7 +177,7 @@
 <div class="hero">
   <div class="kap">
     <div>
-      <span class="yildiz-rozet"><b>★★★★★ 5,0</b> · örnek değerlendirmeler</span>
+      <span class="yildiz-rozet" data-k-sil><b>★★★★★ 5,0</b> · örnek değerlendirmeler</span>
       <h1>Sepetini hazırla,<br><em>kapına gelsin.</em></h1>
       <p>Mahallenin pet shop'u artık telefonunda. Mamanı, kumunu seç, tek tuşla WhatsApp'tan gönder. Gerisini biz hallederiz.</p>
       <div class="hizli">
@@ -281,10 +284,10 @@
 <section id="iletisim" style="padding-top:10px">
   <div class="kap">
     <h2>Nerede, ne zaman?</h2>
-    <p class="h2alt">Örnek Mah., İstanbul</p>
+    <p class="h2alt"><span data-k="ilce">İstanbul</span></p>
     <div class="bilgi">
       <div>
-        <div class="satir"><b>Adres</b><span>Örnek Mah., İstanbul</span></div>
+        <div class="satir"><b>Adres</b><span><span data-k="ilce">İstanbul</span></span></div>
         <div class="satir"><b>Telefon</b><a href="tel:+905419722563">05xx xxx xx xx</a></div>
         <div class="satir"><b>Yol tarifi</b><a href="https://maps.google.com/maps?q=%C4%B0stanbul&z=11&output=embed" target="_blank" rel="noopener">Haritada aç →</a></div>
         <div class="satir" style="align-items:flex-start"><b>Saatler</b><div class="saatler" id="saatler" style="flex:1"></div></div>
@@ -295,7 +298,7 @@
   </div>
 </section>
 
-<footer>© Örnek Pet Shop · İstanbul<br>Örnek tasarım: Berat Emre Bozacı</footer>
+<footer>© <span data-k="ad">Örnek Pet Shop</span> · <span data-k="ilce">İstanbul</span><br>Örnek tasarım: Berat Emre Bozacı</footer>
 
 <!-- sepet çubuğu -->
 <div class="sepet-cubuk" id="cubuk">
@@ -326,7 +329,7 @@
   <ul>
     <li><b>Sipariş hazır gelir:</b> müşteri ürünleri seçer, liste ve adresle birlikte WhatsApp'ınıza tek mesaj düşer. Telefonda "ne vardı" konuşması biter.</li>
     <li><b>Düzenli müşteri:</b> mama hesaplayıcı "her 25 günde getir" siparişi oluşturur. Müşteri başka yere gitmez.</li>
-    <li><b>Google'da görünürsünüz:</b> "İstanbul pet shop" arayan sitenizi ve 5,0 puanınızı görür.</li>
+    <li><b>Google'da görünürsünüz:</b> "<span data-k="ilce">İstanbul</span> pet shop" arayan sitenizi ve puanınızı görür.</li>
     <li><b>Aylık kira yok:</b> tek masraf yıllık alan adı. Ürün ve fiyat değişikliklerini ben yaparım.</li>
   </ul>
   <button class="btn btn-cizgi" id="esnafKapat" style="width:100%;margin-top:6px">Tamam</button>
